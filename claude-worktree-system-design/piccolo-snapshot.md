@@ -1,0 +1,351 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Piccolo." [ref=e5] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e6]: Piccolo.
+      - generic [ref=e7]:
+        - button "Reserve a Table" [ref=e8] [cursor=pointer]
+        - button "Toggle menu" [ref=e9] [cursor=pointer]
+  - main [ref=e12]:
+    - generic [ref=e13]:
+      - img "Elegant Italian restaurant interior" [ref=e15]
+      - generic [ref=e17]:
+        - heading "Experience Authentic Italian Cuisine" [level=1] [ref=e18]
+        - paragraph [ref=e19]: Kosher certified. Fresh ingredients. Traditional recipes passed down through generations.
+        - generic [ref=e20]:
+          - link "View Our Menu" [ref=e21] [cursor=pointer]:
+            - /url: "#menu"
+          - link "Book a Table" [ref=e22] [cursor=pointer]:
+            - /url: "#reservation"
+    - generic [ref=e24]:
+      - generic [ref=e25]:
+        - heading "Our Story" [level=2] [ref=e26]
+        - paragraph [ref=e27]: A tradition of excellence since 1985
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - heading "From Our Family to Yours" [level=3] [ref=e30]
+          - paragraph [ref=e31]: For over 35 years, Piccolo has been serving authentic Italian dishes made with love and the finest ingredients. Our recipes have been passed down through four generations, bringing the true taste of Italy to your table.
+          - paragraph [ref=e32]: We are proud to be kosher certified, ensuring that all our dishes meet the highest standards of dietary laws while maintaining the authentic flavors of Italian cuisine.
+          - paragraph [ref=e33]: We source our ingredients from local farms and import specialty items directly from Italy to ensure every dish captures the essence of Italian culinary tradition.
+        - generic [ref=e34]:
+          - img "Piccolo restaurant elegant dining area" [ref=e35]
+          - generic [ref=e36]:
+            - generic [ref=e37]: 35+
+            - generic [ref=e38]: Years of Excellence
+    - generic [ref=e40]:
+      - generic [ref=e41]:
+        - heading "Why Choose Piccolo" [level=2] [ref=e42]
+        - paragraph [ref=e43]: What makes our restaurant special
+      - generic [ref=e44]:
+        - generic [ref=e45]:
+          - generic [ref=e46]: ✡️
+          - heading "Kosher Certified" [level=3] [ref=e47]
+          - paragraph [ref=e48]: All our ingredients and preparation methods strictly follow kosher dietary laws under rabbinical supervision.
+        - generic [ref=e49]:
+          - generic [ref=e50]: 🍝
+          - heading "Authentic Recipes" [level=3] [ref=e51]
+          - paragraph [ref=e52]: Traditional Italian recipes passed down through generations, prepared with time-honored techniques.
+        - generic [ref=e53]:
+          - generic [ref=e54]: 🥬
+          - heading "Fresh Ingredients" [level=3] [ref=e55]
+          - paragraph [ref=e56]: We source the finest local produce and import specialty items directly from Italy.
+        - generic [ref=e57]:
+          - generic [ref=e58]: 👨‍🍳
+          - heading "Expert Chefs" [level=3] [ref=e59]
+          - paragraph [ref=e60]: Our culinary team brings decades of experience and passion for Italian cuisine.
+    - generic [ref=e62]:
+      - generic [ref=e63]:
+        - heading "Our Menu" [level=2] [ref=e64]
+        - paragraph [ref=e65]: Crafted with passion, served with love
+      - generic [ref=e66]:
+        - generic [ref=e67]:
+          - heading "Antipasti" [level=3] [ref=e69]
+          - generic [ref=e70]:
+            - generic [ref=e71]:
+              - generic [ref=e72]:
+                - heading "Bruschetta Classica" [level=4] [ref=e73]
+                - paragraph [ref=e74]: Grilled bread, fresh tomatoes, basil, garlic
+              - generic [ref=e75]: $12
+            - generic [ref=e76]:
+              - generic [ref=e77]:
+                - heading "Carpaccio di Manzo" [level=4] [ref=e78]
+                - paragraph [ref=e79]: Thinly sliced beef, arugula, capers, parmesan
+              - generic [ref=e80]: $18
+            - generic [ref=e81]:
+              - generic [ref=e82]:
+                - heading "Caprese Salad" [level=4] [ref=e83]
+                - paragraph [ref=e84]: Fresh mozzarella, tomatoes, basil, olive oil
+              - generic [ref=e85]: $14
+            - generic [ref=e86]:
+              - generic [ref=e87]:
+                - heading "Arancini" [level=4] [ref=e88]
+                - paragraph [ref=e89]: Crispy rice balls, mozzarella, pea ragù
+              - generic [ref=e90]: $13
+        - generic [ref=e91]:
+          - heading "Primi" [level=3] [ref=e93]
+          - generic [ref=e94]:
+            - generic [ref=e95]:
+              - generic [ref=e96]:
+                - heading "Spaghetti Carbonara" [level=4] [ref=e97]
+                - paragraph [ref=e98]: Guanciale, egg, pecorino romano, black pepper
+              - generic [ref=e99]: $22
+            - generic [ref=e100]:
+              - generic [ref=e101]:
+                - heading "Pappardelle al Ragù" [level=4] [ref=e102]
+                - paragraph [ref=e103]: Wide pasta, slow-cooked beef and pork ragù
+              - generic [ref=e104]: $24
+            - generic [ref=e105]:
+              - generic [ref=e106]:
+                - heading "Risotto ai Funghi" [level=4] [ref=e107]
+                - paragraph [ref=e108]: Arborio rice, wild mushrooms, parmesan
+              - generic [ref=e109]: $26
+            - generic [ref=e110]:
+              - generic [ref=e111]:
+                - heading "Gnocchi di Patate" [level=4] [ref=e112]
+                - paragraph [ref=e113]: Potato gnocchi, sage butter, parmesan
+              - generic [ref=e114]: $20
+        - generic [ref=e115]:
+          - heading "Secondi" [level=3] [ref=e117]
+          - generic [ref=e118]:
+            - generic [ref=e119]:
+              - generic [ref=e120]:
+                - heading "Osso Buco" [level=4] [ref=e121]
+                - paragraph [ref=e122]: Braised veal shanks, gremolata, saffron risotto
+              - generic [ref=e123]: $38
+            - generic [ref=e124]:
+              - generic [ref=e125]:
+                - heading "Branzino al Forno" [level=4] [ref=e126]
+                - paragraph [ref=e127]: Roasted sea bass, lemon, herbs, vegetables
+              - generic [ref=e128]: $34
+            - generic [ref=e129]:
+              - generic [ref=e130]:
+                - heading "Pollo alla Parmigiana" [level=4] [ref=e131]
+                - paragraph [ref=e132]: Breaded chicken, tomato sauce, mozzarella
+              - generic [ref=e133]: $28
+            - generic [ref=e134]:
+              - generic [ref=e135]:
+                - heading "Tagliata" [level=4] [ref=e136]
+                - paragraph [ref=e137]: Sliced steak, arugula, parmesan, balsamic
+              - generic [ref=e138]: $36
+        - generic [ref=e139]:
+          - heading "Dolci" [level=3] [ref=e141]
+          - generic [ref=e142]:
+            - generic [ref=e143]:
+              - generic [ref=e144]:
+                - heading "Tiramisu" [level=4] [ref=e145]
+                - paragraph [ref=e146]: Espresso-soaked ladyfingers, mascarpone cream
+              - generic [ref=e147]: $12
+            - generic [ref=e148]:
+              - generic [ref=e149]:
+                - heading "Panna Cotta" [level=4] [ref=e150]
+                - paragraph [ref=e151]: Vanilla cream, berry compote
+              - generic [ref=e152]: $10
+            - generic [ref=e153]:
+              - generic [ref=e154]:
+                - heading "Cannoli Siciliani" [level=4] [ref=e155]
+                - paragraph [ref=e156]: Crispy shells, ricotta cream, chocolate chips
+              - generic [ref=e157]: $9
+            - generic [ref=e158]:
+              - generic [ref=e159]:
+                - heading "Gelato Selection" [level=4] [ref=e160]
+                - paragraph [ref=e161]: Three scoops of artisanal Italian gelato
+              - generic [ref=e162]: $11
+    - generic [ref=e164]:
+      - generic [ref=e165]:
+        - heading "Our Gallery" [level=2] [ref=e166]
+        - paragraph [ref=e167]: A glimpse into our culinary world
+      - generic [ref=e168]:
+        - img "Elegant Italian dish presentation" [ref=e170]
+        - img "Fresh homemade pasta" [ref=e172]
+        - img "Fresh Italian ingredients" [ref=e174]
+        - img "Grilled steak dish" [ref=e176]
+        - img "Italian wine selection" [ref=e178]
+        - img "Chef preparing pasta" [ref=e180]
+        - img "Elegant table setting" [ref=e182]
+        - img "Restaurant ambiance" [ref=e184]
+    - generic [ref=e186]:
+      - generic [ref=e187]:
+        - heading "What Our Guests Say" [level=2] [ref=e188]
+        - paragraph [ref=e189]: Reviews from our valued customers
+      - generic [ref=e190]:
+        - generic [ref=e191]:
+          - generic [ref=e192]: ★★★★★
+          - paragraph [ref=e193]: "\"The best Italian food I've ever had. The kosher certification gives us peace of mind, and the flavors are incredible. Highly recommend the carbonara!\""
+          - generic [ref=e194]:
+            - img "Maria S." [ref=e195]
+            - generic [ref=e196]:
+              - heading "Maria S." [level=4] [ref=e197]
+              - paragraph [ref=e198]: Local Food Blogger
+        - generic [ref=e199]:
+          - generic [ref=e200]: ★★★★★
+          - paragraph [ref=e201]: "\"Perfect place for our anniversary dinner. The ambiance is elegant, the service impeccable, and the osso buco was to die for. Kosher never tasted so good!\""
+          - generic [ref=e202]:
+            - img "James T." [ref=e203]
+            - generic [ref=e204]:
+              - heading "James T." [level=4] [ref=e205]
+              - paragraph [ref=e206]: Regular Customer
+        - generic [ref=e207]:
+          - generic [ref=e208]: ★★★★★
+          - paragraph [ref=e209]: "\"We hosted a family reunion here and the staff went above and beyond. The private dining room was perfect and the kosher options were extensive.\""
+          - generic [ref=e210]:
+            - img "Sarah L." [ref=e211]
+            - generic [ref=e212]:
+              - heading "Sarah L." [level=4] [ref=e213]
+              - paragraph [ref=e214]: Event Host
+    - generic [ref=e216]:
+      - generic [ref=e217]:
+        - heading "Reserve Your Table" [level=2] [ref=e218]
+        - paragraph [ref=e219]: Book your unforgettable dining experience
+      - generic [ref=e220]:
+        - generic [ref=e221]:
+          - heading "Contact Information" [level=3] [ref=e222]
+          - generic [ref=e223]:
+            - generic [ref=e224]:
+              - generic [ref=e225]: 📍
+              - generic [ref=e226]:
+                - heading "Location" [level=4] [ref=e227]
+                - paragraph [ref=e228]:
+                  - text: 123 Via Roma, Downtown District
+                  - text: New York, NY 10001
+            - generic [ref=e229]:
+              - generic [ref=e230]: 📞
+              - generic [ref=e231]:
+                - heading "Phone" [level=4] [ref=e232]
+                - paragraph [ref=e233]:
+                  - link "(555) 123-4567" [ref=e234] [cursor=pointer]:
+                    - /url: tel:+15551234567
+            - generic [ref=e235]:
+              - generic [ref=e236]: ✉️
+              - generic [ref=e237]:
+                - heading "Email" [level=4] [ref=e238]
+                - paragraph [ref=e239]:
+                  - link "info@piccolo.com" [ref=e240] [cursor=pointer]:
+                    - /url: mailto:info@piccolo.com
+          - generic [ref=e241]:
+            - heading "Opening Hours" [level=3] [ref=e242]
+            - generic [ref=e243]:
+              - generic [ref=e244]: 🕐
+              - generic [ref=e245]:
+                - heading "Tuesday - Thursday" [level=4] [ref=e246]
+                - paragraph [ref=e247]: 5:00 PM - 10:00 PM
+            - generic [ref=e248]:
+              - generic [ref=e249]: 🕐
+              - generic [ref=e250]:
+                - heading "Friday - Saturday" [level=4] [ref=e251]
+                - paragraph [ref=e252]: 5:00 PM - 11:00 PM
+            - generic [ref=e253]:
+              - generic [ref=e254]: 🕐
+              - generic [ref=e255]:
+                - heading "Sunday" [level=4] [ref=e256]
+                - paragraph [ref=e257]: 4:00 PM - 9:00 PM
+            - generic [ref=e258]:
+              - generic [ref=e259]: 🕐
+              - generic [ref=e260]:
+                - heading "Monday" [level=4] [ref=e261]
+                - paragraph [ref=e262]: Closed
+        - generic [ref=e263]:
+          - generic [ref=e264]:
+            - generic [ref=e265]:
+              - generic [ref=e266]: Full Name *
+              - textbox "Full Name *" [ref=e267]:
+                - /placeholder: John Doe
+            - generic [ref=e268]:
+              - generic [ref=e269]: Email *
+              - textbox "Email *" [ref=e270]:
+                - /placeholder: john@example.com
+            - generic [ref=e271]:
+              - generic [ref=e272]: Phone *
+              - textbox "Phone *" [ref=e273]:
+                - /placeholder: (555) 123-4567
+            - generic [ref=e274]:
+              - generic [ref=e275]: Number of Guests *
+              - combobox "Number of Guests *" [ref=e276]:
+                - option "Select party size" [selected]
+                - option "1 Guest"
+                - option "2 Guests"
+                - option "3 Guests"
+                - option "4 Guests"
+                - option "5 Guests"
+                - option "6 Guests"
+                - option "7 Guests"
+                - option "8+ Guests (Call us)"
+            - generic [ref=e277]:
+              - generic [ref=e278]: Date *
+              - textbox "Date *" [ref=e279]
+            - generic [ref=e280]:
+              - generic [ref=e281]: Time *
+              - combobox "Time *" [ref=e282]:
+                - option "Select time" [selected]
+                - option "5:00 PM"
+                - option "5:30 PM"
+                - option "6:00 PM"
+                - option "6:30 PM"
+                - option "7:00 PM"
+                - option "7:30 PM"
+                - option "8:00 PM"
+                - option "8:30 PM"
+                - option "9:00 PM"
+            - generic [ref=e283]:
+              - generic [ref=e284]: Special Requests
+              - textbox "Special Requests" [ref=e285]:
+                - /placeholder: Any dietary restrictions, special occasions, seating preferences...
+          - generic [ref=e286]:
+            - button "Clear" [ref=e287] [cursor=pointer]
+            - button "Reserve Now" [ref=e288] [cursor=pointer]
+  - contentinfo [ref=e289]:
+    - generic [ref=e290]:
+      - generic [ref=e291]:
+        - generic [ref=e292]:
+          - generic [ref=e293]: Piccolo.
+          - paragraph [ref=e294]: Experience authentic Italian cuisine in the heart of the city. Kosher certified, family-owned since 1985.
+        - generic [ref=e295]:
+          - heading "Quick Links" [level=4] [ref=e296]
+          - list [ref=e297]:
+            - listitem [ref=e298]:
+              - link "About Us" [ref=e299] [cursor=pointer]:
+                - /url: "#about"
+            - listitem [ref=e300]:
+              - link "Our Menu" [ref=e301] [cursor=pointer]:
+                - /url: "#menu"
+            - listitem [ref=e302]:
+              - link "Gallery" [ref=e303] [cursor=pointer]:
+                - /url: "#gallery"
+            - listitem [ref=e304]:
+              - link "Reviews" [ref=e305] [cursor=pointer]:
+                - /url: "#testimonials"
+            - listitem [ref=e306]:
+              - link "Reservations" [ref=e307] [cursor=pointer]:
+                - /url: "#reservation"
+        - generic [ref=e308]:
+          - heading "Information" [level=4] [ref=e309]
+          - list [ref=e310]:
+            - listitem [ref=e311]:
+              - link "Kosher Certification" [ref=e312] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e313]:
+              - link "Private Events" [ref=e314] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e315]:
+              - link "Gift Cards" [ref=e316] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e317]:
+              - link "Careers" [ref=e318] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e319]:
+              - link "Contact Us" [ref=e320] [cursor=pointer]:
+                - /url: "#"
+      - generic [ref=e321]:
+        - generic [ref=e322]:
+          - link "Facebook" [ref=e323] [cursor=pointer]:
+            - /url: "#"
+            - img [ref=e324]
+          - link "Instagram" [ref=e326] [cursor=pointer]:
+            - /url: "#"
+            - img [ref=e327]
+          - link "Twitter" [ref=e330] [cursor=pointer]:
+            - /url: "#"
+            - img [ref=e331]
+        - paragraph [ref=e333]: © 2024 Piccolo Restaurant. All rights reserved.

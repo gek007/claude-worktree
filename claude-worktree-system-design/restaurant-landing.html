@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piccolo | Authentic Italian Restaurant</title>
+    <meta name="description" content="Experience authentic Italian cuisine at Piccolo. Fresh ingredients, traditional recipes, kosher certified.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           PICCOLO DESIGN SYSTEM - DESIGN TOKENS
+           Based on docs/design/_tokens.css
+           ======================================== */
+        :root {
+            /* Primary Colors */
+            --color-primary: #D4AF37;
+            --color-primary-hover: #C9A630;
+            --color-primary-active: #B89528;
+            --color-primary-light: #E8C969;
+            --color-primary-lighter: #F5DEA0;
+
+            /* Neutral Colors - Text */
+            --color-text-primary: #333333;
+            --color-text-secondary: #666666;
+            --color-text-muted: #999999;
+            --color-text-inverse: #FFFFFF;
+
+            /* Neutral Colors - Background */
+            --color-bg-primary: #FFFFFF;
+            --color-bg-secondary: #F8F8F8;
+            --color-bg-tertiary: #F0F0F0;
+            --color-bg-dark: #2C2C2C;
+
+            /* Neutral Colors - Border */
+            --color-border: #E0E0E0;
+            --color-border-light: #F0F0F0;
+            --color-divider: #E8E8E8;
+
+            /* Semantic Colors */
+            --color-success: #2E7D32;
+            --color-success-light: #A5D6A7;
+            --color-warning: #F57C00;
+            --color-error: #D32F2F;
+            --color-info: #1976D2;
+
+            /* Overlay Colors */
+            --color-overlay-dark: rgba(0, 0, 0, 0.4);
+            --color-overlay-darker: rgba(0, 0, 0, 0.6);
+
+            /* Typography */
+            --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+            /* Font Sizes */
+            --font-size-h1: clamp(32px, 5vw, 48px);
+            --font-size-h2: clamp(28px, 4vw, 36px);
+            --font-size-h3: 24px;
+            --font-size-h4: 20px;
+            --font-size-h5: 18px;
+            --font-size-h6: 16px;
+            --font-size-large: 18px;
+            --font-size-base: 16px;
+            --font-size-small: 14px;
+            --font-size-xsmall: 12px;
+
+            /* Font Weights */
+            --font-weight-regular: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+
+            /* Line Heights */
+            --line-height-tight: 1.2;
+            --line-height-normal: 1.4;
+            --line-height-relaxed: 1.5;
+            --line-height-loose: 1.6;
+
+            /* Spacing Scale (8px grid) */
+            --spacing-4: 4px;
+            --spacing-8: 8px;
+            --spacing-12: 12px;
+            --spacing-16: 16px;
+            --spacing-20: 20px;
+            --spacing-24: 24px;
+            --spacing-32: 32px;
+            --spacing-40: 40px;
+            --spacing-48: 48px;
+            --spacing-64: 64px;
+            --spacing-80: 80px;
+            --spacing-96: 96px;
+            --spacing-120: 120px;
+
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.12);
+
+            /* Transitions */
+            --duration-fast: 150ms;
+            --duration-base: 200ms;
+            --duration-slow: 300ms;
+            --ease-out: cubic-bezier(0, 0, 0.2, 1);
+            --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* Z-Index */
+            --z-index-dropdown: 1000;
+            --z-index-sticky: 1020;
+            --z-index-modal: 1050;
+
+            /* Breakpoints */
+            --breakpoint-sm: 640px;
+            --breakpoint-md: 768px;
+            --breakpoint-lg: 1024px;
+            --breakpoint-xl: 1280px;
+        }
+
+        /* ========================================
+           BASE STYLES
+           ======================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-regular);
+            line-height: var(--line-height-loose);
+            color: var(--color-text-primary);
+            background: var(--color-bg-primary);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ========================================
+           HEADER & NAVIGATION
+           Based on docs/design/08-navigation.md
+           ======================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: var(--z-index-sticky);
+            background: var(--color-bg-primary);
+            border-bottom: 1px solid var(--color-border);
+            transition: background var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+        }
+
+        .header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: var(--spacing-20) var(--spacing-24);
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .header-logo-text {
+            font-size: var(--font-size-h5);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text-primary);
+            letter-spacing: 0.02em;
+        }
+
+        .header-logo-text span {
+            color: var(--color-primary);
+        }
+
+        .header-nav {
+            display: none;
+        }
+
+        .header-nav-list {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-24);
+        }
+
+        .header-nav-link {
+            font-size: var(--font-size-small);
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text-primary);
+            text-decoration: none;
+            padding: var(--spacing-8) var(--spacing-12);
+            border-radius: var(--radius-sm);
+            transition: color var(--duration-base) var(--ease-out), background var(--duration-base) var(--ease-out);
+            white-space: nowrap;
+        }
+
+        .header-nav-link:hover,
+        .header-nav-link.active {
+            color: var(--color-primary);
+        }
+
+        .header-nav-link:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-12);
+            flex-shrink: 0;
+        }
+
+        .header-language {
+            display: none;
+        }
+
+        .language-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-small);
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            transition: background var(--duration-base) var(--ease-out);
+        }
+
+        .language-toggle:hover {
+            background: var(--color-bg-tertiary);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 32px;
+            height: 32px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--color-text-primary);
+            transition: all var(--duration-base) var(--ease-out);
+        }
+
+        .hamburger span::before,
+        .hamburger span::after {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--color-text-primary);
+            transition: all var(--duration-base) var(--ease-out);
+        }
+
+        .mobile-menu-toggle[aria-expanded="true"] .hamburger span {
+            background: transparent;
+        }
+
+        .mobile-menu-toggle[aria-expanded="true"] .hamburger span::before {
+            transform: rotate(45deg) translate(4px, 4px);
+        }
+
+        .mobile-menu-toggle[aria-expanded="true"] .hamburger span::after {
+            transform: rotate(-45deg) translate(4px, -4px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--color-bg-primary);
+            border-top: 1px solid var(--color-border);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-nav {
+            padding: var(--spacing-24);
+        }
+
+        .mobile-nav-list {
+            list-style: none;
+            margin: 0 0 var(--spacing-24) 0;
+            padding: 0;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            padding: var(--spacing-12) 0;
+            font-size: var(--font-size-base);
+            color: var(--color-text-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--color-divider);
+            transition: color var(--duration-base) var(--ease-out);
+        }
+
+        .mobile-nav-link:hover {
+            color: var(--color-primary);
+        }
+
+        .mobile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-12);
+        }
+
+        /* Desktop Navigation */
+        @media (min-width: 1024px) {
+            .header-nav {
+                display: flex;
+                flex: 1;
+                justify-content: center;
+            }
+
+            .mobile-menu-toggle {
+                display: none;
+            }
+
+            .header-language {
+                display: block;
+            }
+
+            .mobile-menu {
+                display: none !important;
+            }
+        }
+
+        /* ========================================
+           BUTTONS
+           Based on docs/design/06-buttons.md
+           ======================================== */
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-8);
+            padding: var(--spacing-12) var(--spacing-24);
+            font-size: var(--font-size-small);
+            font-weight: var(--font-weight-semibold);
+            line-height: 1;
+            text-align: center;
+            text-decoration: none;
+            border: 2px solid transparent;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--duration-base) var(--ease-out);
+            white-space: nowrap;
+        }
+
+        .button:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        /* Primary Button */
+        .button-primary {
+            background: var(--color-primary);
+            color: var(--color-text-inverse);
+            border-color: var(--color-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .button-primary:hover {
+            background: var(--color-primary-hover);
+            border-color: var(--color-primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .button-primary:active {
+            background: var(--color-primary-active);
+            transform: translateY(0);
+        }
+
+        /* Secondary Button */
+        .button-secondary {
+            background: var(--color-bg-primary);
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .button-secondary:hover {
+            background: var(--color-bg-secondary);
+        }
+
+        /* Button Sizes */
+        .button-small {
+            padding: var(--spacing-8) var(--spacing-16);
+            font-size: var(--font-size-xsmall);
+        }
+
+        .button-large {
+            padding: var(--spacing-16) var(--spacing-32);
+            font-size: var(--font-size-base);
+        }
+
+        /* Button Full Width Mobile */
+        @media (max-width: 767px) {
+            .button-mobile-full {
+                width: 100%;
+            }
+
+            .header-actions .button {
+                display: none;
+            }
+        }
+
+        /* ========================================
+           HERO SECTION
+           ======================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-120) var(--spacing-24) var(--spacing-80);
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.7) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            text-align: center;
+            color: var(--color-text-inverse);
+        }
+
+        .hero-title {
+            font-size: var(--font-size-h1);
+            font-weight: var(--font-weight-bold);
+            line-height: var(--line-height-tight);
+            margin-bottom: var(--spacing-24);
+            animation: fadeUp 0.6s ease-out;
+        }
+
+        .hero-description {
+            font-size: var(--font-size-large);
+            line-height: var(--line-height-loose);
+            margin-bottom: var(--spacing-32);
+            opacity: 0.95;
+            animation: fadeUp 0.6s ease-out 0.1s backwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: var(--spacing-16);
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp 0.6s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========================================
+           SECTIONS
+           ======================================== */
+        .section {
+            padding: var(--spacing-80) var(--spacing-24);
+        }
+
+        .section-compact {
+            padding: var(--spacing-64) var(--spacing-24);
+        }
+
+        .section-spacious {
+            padding: var(--spacing-96) var(--spacing-24);
+        }
+
+        .section-bg-secondary {
+            background: var(--color-bg-secondary);
+        }
+
+        .section-bg-dark {
+            background: var(--color-bg-dark);
+            color: var(--color-text-inverse);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .container-narrow {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-48);
+        }
+
+        .section-title {
+            font-size: var(--font-size-h2);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-16);
+        }
+
+        .section-subtitle {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-bg-dark .section-title {
+            color: var(--color-text-inverse);
+        }
+
+        .section-bg-dark .section-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ========================================
+           ABOUT SECTION
+           ======================================== */
+        .about-grid {
+            display: grid;
+            gap: var(--spacing-48);
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-image {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: var(--spacing-24);
+            right: var(--spacing-24);
+            background: var(--color-primary);
+            color: var(--color-text-inverse);
+            padding: var(--spacing-16) var(--spacing-24);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .about-badge-number {
+            font-size: var(--font-size-h1);
+            font-weight: var(--font-weight-bold);
+            line-height: 1;
+        }
+
+        .about-badge-text {
+            font-size: var(--font-size-small);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .about-content h3 {
+            font-size: var(--font-size-h3);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-16);
+        }
+
+        .about-content p {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-16);
+        }
+
+        @media (min-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* ========================================
+           FEATURES SECTION
+           Based on docs/design/09-cards.md
+           ======================================== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-32);
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: var(--spacing-32);
+            background: var(--color-bg-primary);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            transition: all var(--duration-slow) var(--ease-out);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto var(--spacing-20);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-primary-lighter);
+            border-radius: var(--radius-md);
+            color: var(--color-primary);
+            font-size: 32px;
+        }
+
+        .feature-title {
+            font-size: var(--font-size-h5);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-12);
+        }
+
+        .feature-description {
+            color: var(--color-text-secondary);
+            line-height: var(--line-height-relaxed);
+        }
+
+        /* ========================================
+           MENU SECTION
+           ======================================== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-32);
+        }
+
+        .menu-category {
+            background: var(--color-bg-primary);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .menu-category-header {
+            background: var(--color-primary);
+            color: var(--color-text-inverse);
+            padding: var(--spacing-20);
+            text-align: center;
+        }
+
+        .menu-category-title {
+            font-size: var(--font-size-h4);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .menu-items {
+            padding: var(--spacing-24);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: var(--spacing-16) 0;
+            border-bottom: 1px solid var(--color-divider);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item-info {
+            flex: 1;
+            padding-right: var(--spacing-16);
+        }
+
+        .menu-item-name {
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-4);
+        }
+
+        .menu-item-description {
+            font-size: var(--font-size-small);
+            color: var(--color-text-secondary);
+        }
+
+        .menu-item-price {
+            font-size: var(--font-size-h5);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-primary);
+            white-space: nowrap;
+        }
+
+        /* ========================================
+           GALLERY SECTION
+           ======================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-16);
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+            aspect-ratio: 1;
+        }
+
+        .gallery-item.large {
+            grid-column: span 2;
+            aspect-ratio: 16 / 9;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--duration-slow) var(--ease-out);
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.05);
+        }
+
+        @media (min-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .gallery-item.large {
+                grid-column: span 2;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* ========================================
+           TESTIMONIALS SECTION
+           ======================================== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-24);
+        }
+
+        .testimonial-card {
+            background: var(--color-bg-primary);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-32);
+            box-shadow: var(--shadow-md);
+        }
+
+        .testimonial-rating {
+            display: flex;
+            gap: var(--spacing-4);
+            margin-bottom: var(--spacing-16);
+            color: var(--color-primary);
+            font-size: 20px;
+        }
+
+        .testimonial-text {
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-loose);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-24);
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-12);
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-author-info h4 {
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-4);
+        }
+
+        .testimonial-author-info p {
+            font-size: var(--font-size-small);
+            color: var(--color-text-muted);
+        }
+
+        /* ========================================
+           RESERVATION SECTION
+           Based on docs/design/07-forms.md
+           ======================================== */
+        .reservation-grid {
+            display: grid;
+            gap: var(--spacing-48);
+        }
+
+        .reservation-info h3 {
+            font-size: var(--font-size-h3);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-24);
+        }
+
+        .info-block {
+            margin-bottom: var(--spacing-24);
+        }
+
+        .info-block-item {
+            display: flex;
+            gap: var(--spacing-16);
+            padding: var(--spacing-16) 0;
+            border-bottom: 1px solid var(--color-divider);
+        }
+
+        .info-block-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-block-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            color: var(--color-primary);
+            font-size: 24px;
+        }
+
+        .info-block-content h4 {
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-4);
+        }
+
+        .info-block-content p {
+            color: var(--color-text-secondary);
+        }
+
+        /* Form */
+        .reservation-form {
+            background: var(--color-bg-primary);
+            padding: var(--spacing-32);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-20);
+        }
+
+        .form-label {
+            display: block;
+            font-size: var(--font-size-small);
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-8);
+        }
+
+        .form-required {
+            color: var(--color-error);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: var(--spacing-12) var(--spacing-16);
+            font-size: var(--font-size-base);
+            font-family: inherit;
+            color: var(--color-text-primary);
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            transition: border-color var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--color-text-muted);
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+            outline: none;
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: var(--spacing-12);
+            margin-top: var(--spacing-32);
+        }
+
+        @media (min-width: 768px) {
+            .reservation-grid {
+                grid-template-columns: 1fr 1.5fr;
+            }
+
+            .form-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--spacing-16);
+            }
+
+            .form-grid .form-group:last-child {
+                grid-column: span 2;
+            }
+
+            .form-actions {
+                justify-content: flex-end;
+            }
+        }
+
+        /* ========================================
+           FOOTER
+           Based on docs/design/08-navigation.md
+           ======================================== */
+        .footer {
+            background: var(--color-bg-dark);
+            color: var(--color-text-inverse);
+            padding: var(--spacing-64) var(--spacing-24) var(--spacing-24);
+        }
+
+        .footer-main {
+            display: grid;
+            gap: var(--spacing-48);
+            margin-bottom: var(--spacing-48);
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            font-size: var(--font-size-h4);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-16);
+        }
+
+        .footer-logo span {
+            color: var(--color-primary);
+        }
+
+        .footer-tagline {
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-loose);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-section h4 {
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-16);
+        }
+
+        .footer-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--spacing-12);
+        }
+
+        .footer-links a {
+            font-size: var(--font-size-small);
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color var(--duration-base) var(--ease-out);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-16);
+            padding-top: var(--spacing-24);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: var(--spacing-16);
+        }
+
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            color: rgba(255, 255, 255, 0.7);
+            transition: all var(--duration-base) var(--ease-out);
+            border-radius: var(--radius-sm);
+        }
+
+        .footer-social a:hover {
+            color: var(--color-primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-copyright {
+            font-size: var(--font-size-small);
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer-main {
+                grid-template-columns: 2fr repeat(2, 1fr);
+            }
+
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        /* ========================================
+           SKIP LINK (Accessibility)
+           ======================================== */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-primary);
+            color: var(--color-text-inverse);
+            padding: var(--spacing-8) var(--spacing-16);
+            text-decoration: none;
+            z-index: 9999;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* ========================================
+           UTILITIES
+           ======================================== */
+        .text-center { text-align: center; }
+        .text-primary { color: var(--color-primary); }
+        .mb-16 { margin-bottom: var(--spacing-16); }
+        .mb-24 { margin-bottom: var(--spacing-24); }
+        .mb-32 { margin-bottom: var(--spacing-32); }
+        .mb-48 { margin-bottom: var(--spacing-48); }
+
+        /* ========================================
+           REDUCED MOTION
+           ======================================== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="#" class="header-logo">
+                <span class="header-logo-text">Piccolo<span>.</span></span>
+            </a>
+
+            <nav class="header-nav" role="navigation" aria-label="Main navigation">
+                <ul class="header-nav-list">
+                    <li><a href="#about" class="header-nav-link">About</a></li>
+                    <li><a href="#menu" class="header-nav-link">Menu</a></li>
+                    <li><a href="#gallery" class="header-nav-link">Gallery</a></li>
+                    <li><a href="#testimonials" class="header-nav-link">Reviews</a></li>
+                    <li><a href="#reservation" class="header-nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="button button-primary button-small" onclick="document.getElementById('reservation').scrollIntoView({behavior: 'smooth'})">
+                    Reserve a Table
+                </button>
+                <div class="header-language">
+                    <button class="language-toggle" aria-label="Select language">EN</button>
+                </div>
+                <button class="mobile-menu-toggle" aria-expanded="false" aria-label="Toggle menu" id="mobileMenuToggle">
+                    <span class="hamburger"><span></span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <nav class="mobile-nav">
+                <ul class="mobile-nav-list">
+                    <li><a href="#about" class="mobile-nav-link">About</a></li>
+                    <li><a href="#menu" class="mobile-nav-link">Menu</a></li>
+                    <li><a href="#gallery" class="mobile-nav-link">Gallery</a></li>
+                    <li><a href="#testimonials" class="mobile-nav-link">Reviews</a></li>
+                    <li><a href="#reservation" class="mobile-nav-link">Contact</a></li>
+                </ul>
+                <div class="mobile-actions">
+                    <button class="button button-primary button-mobile-full" onclick="document.getElementById('reservation').scrollIntoView({behavior: 'smooth'})">
+                        Reserve a Table
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-background">
+                <!-- Elegant Italian restaurant interior with warm lighting -->
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80" alt="Elegant Italian restaurant interior" class="hero-image">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">Experience Authentic Italian Cuisine</h1>
+                <p class="hero-description">Kosher certified. Fresh ingredients. Traditional recipes passed down through generations.</p>
+                <div class="hero-actions">
+                    <a href="#menu" class="button button-primary button-large">View Our Menu</a>
+                    <a href="#reservation" class="button button-secondary button-large">Book a Table</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section section-bg-secondary" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Our Story</h2>
+                    <p class="section-subtitle">A tradition of excellence since 1985</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-content">
+                        <h3>From Our Family to Yours</h3>
+                        <p>For over 35 years, Piccolo has been serving authentic Italian dishes made with love and the finest ingredients. Our recipes have been passed down through four generations, bringing the true taste of Italy to your table.</p>
+                        <p>We are proud to be kosher certified, ensuring that all our dishes meet the highest standards of dietary laws while maintaining the authentic flavors of Italian cuisine.</p>
+                        <p>We source our ingredients from local farms and import specialty items directly from Italy to ensure every dish captures the essence of Italian culinary tradition.</p>
+                    </div>
+                    <div class="about-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="Piccolo restaurant elegant dining area" class="about-image">
+                        <div class="about-badge">
+                            <div class="about-badge-number">35+</div>
+                            <div class="about-badge-text">Years of Excellence</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Why Choose Piccolo</h2>
+                    <p class="section-subtitle">What makes our restaurant special</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">✡️</div>
+                        <h3 class="feature-title">Kosher Certified</h3>
+                        <p class="feature-description">All our ingredients and preparation methods strictly follow kosher dietary laws under rabbinical supervision.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🍝</div>
+                        <h3 class="feature-title">Authentic Recipes</h3>
+                        <p class="feature-description">Traditional Italian recipes passed down through generations, prepared with time-honored techniques.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🥬</div>
+                        <h3 class="feature-title">Fresh Ingredients</h3>
+                        <p class="feature-description">We source the finest local produce and import specialty items directly from Italy.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍🍳</div>
+                        <h3 class="feature-title">Expert Chefs</h3>
+                        <p class="feature-description">Our culinary team brings decades of experience and passion for Italian cuisine.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section class="section section-bg-secondary" id="menu">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Our Menu</h2>
+                    <p class="section-subtitle">Crafted with passion, served with love</p>
+                </div>
+                <div class="menu-grid">
+                    <!-- Antipasti -->
+                    <div class="menu-category">
+                        <div class="menu-category-header">
+                            <h3 class="menu-category-title">Antipasti</h3>
+                        </div>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Bruschetta Classica</h4>
+                                    <p class="menu-item-description">Grilled bread, fresh tomatoes, basil, garlic</p>
+                                </div>
+                                <div class="menu-item-price">$12</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Carpaccio di Manzo</h4>
+                                    <p class="menu-item-description">Thinly sliced beef, arugula, capers, parmesan</p>
+                                </div>
+                                <div class="menu-item-price">$18</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Caprese Salad</h4>
+                                    <p class="menu-item-description">Fresh mozzarella, tomatoes, basil, olive oil</p>
+                                </div>
+                                <div class="menu-item-price">$14</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Arancini</h4>
+                                    <p class="menu-item-description">Crispy rice balls, mozzarella, pea ragù</p>
+                                </div>
+                                <div class="menu-item-price">$13</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Primi -->
+                    <div class="menu-category">
+                        <div class="menu-category-header">
+                            <h3 class="menu-category-title">Primi</h3>
+                        </div>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Spaghetti Carbonara</h4>
+                                    <p class="menu-item-description">Guanciale, egg, pecorino romano, black pepper</p>
+                                </div>
+                                <div class="menu-item-price">$22</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Pappardelle al Ragù</h4>
+                                    <p class="menu-item-description">Wide pasta, slow-cooked beef and pork ragù</p>
+                                </div>
+                                <div class="menu-item-price">$24</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Risotto ai Funghi</h4>
+                                    <p class="menu-item-description">Arborio rice, wild mushrooms, parmesan</p>
+                                </div>
+                                <div class="menu-item-price">$26</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Gnocchi di Patate</h4>
+                                    <p class="menu-item-description">Potato gnocchi, sage butter, parmesan</p>
+                                </div>
+                                <div class="menu-item-price">$20</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Secondi -->
+                    <div class="menu-category">
+                        <div class="menu-category-header">
+                            <h3 class="menu-category-title">Secondi</h3>
+                        </div>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Osso Buco</h4>
+                                    <p class="menu-item-description">Braised veal shanks, gremolata, saffron risotto</p>
+                                </div>
+                                <div class="menu-item-price">$38</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Branzino al Forno</h4>
+                                    <p class="menu-item-description">Roasted sea bass, lemon, herbs, vegetables</p>
+                                </div>
+                                <div class="menu-item-price">$34</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Pollo alla Parmigiana</h4>
+                                    <p class="menu-item-description">Breaded chicken, tomato sauce, mozzarella</p>
+                                </div>
+                                <div class="menu-item-price">$28</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Tagliata</h4>
+                                    <p class="menu-item-description">Sliced steak, arugula, parmesan, balsamic</p>
+                                </div>
+                                <div class="menu-item-price">$36</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dolci -->
+                    <div class="menu-category">
+                        <div class="menu-category-header">
+                            <h3 class="menu-category-title">Dolci</h3>
+                        </div>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Tiramisu</h4>
+                                    <p class="menu-item-description">Espresso-soaked ladyfingers, mascarpone cream</p>
+                                </div>
+                                <div class="menu-item-price">$12</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Panna Cotta</h4>
+                                    <p class="menu-item-description">Vanilla cream, berry compote</p>
+                                </div>
+                                <div class="menu-item-price">$10</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Cannoli Siciliani</h4>
+                                    <p class="menu-item-description">Crispy shells, ricotta cream, chocolate chips</p>
+                                </div>
+                                <div class="menu-item-price">$9</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Gelato Selection</h4>
+                                    <p class="menu-item-description">Three scoops of artisanal Italian gelato</p>
+                                </div>
+                                <div class="menu-item-price">$11</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section" id="gallery">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Our Gallery</h2>
+                    <p class="section-subtitle">A glimpse into our culinary world</p>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item large">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Elegant Italian dish presentation" class="gallery-image" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Fresh homemade pasta" class="gallery-image" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&q=80" alt="Fresh Italian ingredients" class="gallery-image" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80" alt="Grilled steak dish" class="gallery-image" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80" alt="Italian wine selection" class="gallery-image" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=400&q=80" alt="Chef preparing pasta" class="gallery-image" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=400&q=80" alt="Elegant table setting" class="gallery-image" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80" alt="Restaurant ambiance" class="gallery-image" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section section-bg-secondary" id="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">What Our Guests Say</h2>
+                    <p class="section-subtitle">Reviews from our valued customers</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">"The best Italian food I've ever had. The kosher certification gives us peace of mind, and the flavors are incredible. Highly recommend the carbonara!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Maria S." class="testimonial-avatar" loading="lazy">
+                            <div class="testimonial-author-info">
+                                <h4>Maria S.</h4>
+                                <p>Local Food Blogger</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">"Perfect place for our anniversary dinner. The ambiance is elegant, the service impeccable, and the osso buco was to die for. Kosher never tasted so good!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James T." class="testimonial-avatar" loading="lazy">
+                            <div class="testimonial-author-info">
+                                <h4>James T.</h4>
+                                <p>Regular Customer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">"We hosted a family reunion here and the staff went above and beyond. The private dining room was perfect and the kosher options were extensive."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Sarah L." class="testimonial-avatar" loading="lazy">
+                            <div class="testimonial-author-info">
+                                <h4>Sarah L.</h4>
+                                <p>Event Host</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reservation Section -->
+        <section class="section" id="reservation">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Reserve Your Table</h2>
+                    <p class="section-subtitle">Book your unforgettable dining experience</p>
+                </div>
+                <div class="reservation-grid">
+                    <div class="reservation-info">
+                        <h3>Contact Information</h3>
+                        <div class="info-block">
+                            <div class="info-block-item">
+                                <span class="info-block-icon">📍</span>
+                                <div class="info-block-content">
+                                    <h4>Location</h4>
+                                    <p>123 Via Roma, Downtown District<br>New York, NY 10001</p>
+                                </div>
+                            </div>
+                            <div class="info-block-item">
+                                <span class="info-block-icon">📞</span>
+                                <div class="info-block-content">
+                                    <h4>Phone</h4>
+                                    <p><a href="tel:+15551234567" style="color: inherit; text-decoration: none;">(555) 123-4567</a></p>
+                                </div>
+                            </div>
+                            <div class="info-block-item">
+                                <span class="info-block-icon">✉️</span>
+                                <div class="info-block-content">
+                                    <h4>Email</h4>
+                                    <p><a href="mailto:info@piccolo.com" style="color: inherit; text-decoration: none;">info@piccolo.com</a></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-block">
+                            <h3 style="font-size: var(--font-size-h4); margin-bottom: var(--spacing-16);">Opening Hours</h3>
+                            <div class="info-block-item">
+                                <span class="info-block-icon">🕐</span>
+                                <div class="info-block-content">
+                                    <h4>Tuesday - Thursday</h4>
+                                    <p>5:00 PM - 10:00 PM</p>
+                                </div>
+                            </div>
+                            <div class="info-block-item">
+                                <span class="info-block-icon">🕐</span>
+                                <div class="info-block-content">
+                                    <h4>Friday - Saturday</h4>
+                                    <p>5:00 PM - 11:00 PM</p>
+                                </div>
+                            </div>
+                            <div class="info-block-item">
+                                <span class="info-block-icon">🕐</span>
+                                <div class="info-block-content">
+                                    <h4>Sunday</h4>
+                                    <p>4:00 PM - 9:00 PM</p>
+                                </div>
+                            </div>
+                            <div class="info-block-item">
+                                <span class="info-block-icon">🕐</span>
+                                <div class="info-block-content">
+                                    <h4>Monday</h4>
+                                    <p>Closed</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="reservation-form" id="reservationForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Full Name <span class="form-required">*</span></label>
+                                <input type="text" id="name" name="name" class="form-input" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email <span class="form-required">*</span></label>
+                                <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Phone <span class="form-required">*</span></label>
+                                <input type="tel" id="phone" name="phone" class="form-input" placeholder="(555) 123-4567" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="guests" class="form-label">Number of Guests <span class="form-required">*</span></label>
+                                <select id="guests" name="guests" class="form-select" required>
+                                    <option value="">Select party size</option>
+                                    <option value="1">1 Guest</option>
+                                    <option value="2">2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5">5 Guests</option>
+                                    <option value="6">6 Guests</option>
+                                    <option value="7">7 Guests</option>
+                                    <option value="8">8+ Guests (Call us)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="date" class="form-label">Date <span class="form-required">*</span></label>
+                                <input type="date" id="date" name="date" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="time" class="form-label">Time <span class="form-required">*</span></label>
+                                <select id="time" name="time" class="form-select" required>
+                                    <option value="">Select time</option>
+                                    <option value="17:00">5:00 PM</option>
+                                    <option value="17:30">5:30 PM</option>
+                                    <option value="18:00">6:00 PM</option>
+                                    <option value="18:30">6:30 PM</option>
+                                    <option value="19:00">7:00 PM</option>
+                                    <option value="19:30">7:30 PM</option>
+                                    <option value="20:00">8:00 PM</option>
+                                    <option value="20:30">8:30 PM</option>
+                                    <option value="21:00">9:00 PM</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label for="special" class="form-label">Special Requests</label>
+                                <textarea id="special" name="special" class="form-textarea" placeholder="Any dietary restrictions, special occasions, seating preferences..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="button button-secondary">Clear</button>
+                            <button type="submit" class="button button-primary">Reserve Now</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">Piccolo<span>.</span></div>
+                    <p class="footer-tagline">Experience authentic Italian cuisine in the heart of the city. Kosher certified, family-owned since 1985.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#menu">Our Menu</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#reservation">Reservations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Information</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Kosher Certification</a></li>
+                        <li><a href="#">Private Events</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                    </a>
+                </div>
+                <p class="footer-copyright">&copy; 2024 Piccolo Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const header = document.getElementById('header');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            const isExpanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+            mobileMenuToggle.setAttribute('aria-expanded', !isExpanded);
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!header.contains(e.target)) {
+                mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                mobileMenu.classList.remove('active');
+            }
+        });
+
+        // Navbar background change on scroll
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.scrollY;
+
+            if (currentScroll > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // Active navigation link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.header-nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+
+                if (window.scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('reservationForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+
+            // Format the date for display
+            const dateObj = new Date(data.date);
+            const formattedDate = dateObj.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Convert time to display format
+            const timeDisplay = data.time.replace(':', ':') + ' ' + (parseInt(data.time) < 12 ? 'AM' : 'PM');
+
+            alert(`Thank you, ${data.name}!\n\nYour reservation request for ${data.guests} guest(s) on ${formattedDate} at ${timeDisplay} has been received.\n\nWe will confirm your booking shortly via email or phone.`);
+            e.target.reset();
+        });
+
+        // Set minimum date for reservation to today
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+
+                // Skip if it's just "#"
+                if (href === '#') {
+                    e.preventDefault();
+                    return;
+                }
+
+                const target = document.querySelector(href);
+
+                if (target) {
+                    e.preventDefault();
+                    const headerHeight = header.offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form clear button
+        document.querySelector('.button-secondary').addEventListener('click', () => {
+            document.getElementById('reservationForm').reset();
+        });
+
+        // Add animation on scroll for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe feature cards and menu categories
+        document.querySelectorAll('.feature-card, .menu-category, .testimonial-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
